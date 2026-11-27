@@ -14,16 +14,15 @@ Chinese meanings for internet abbreviations, pinyin initials, and community slan
 
 </div>
 
-<img src="docs/images/lexicon-archive.webp" alt="Original illustration of letterpress tiles and connected index cards, representing abbreviations and their meanings" width="100%">
+<a href="docs/images/dataset-atlas-en.webp"><img src="docs/images/dataset-atlas-en.webp" alt="SuoxieAI sample atlas: 65,222 abbreviation records, 81,556 abbreviation–meaning pairs, 81,426 distinct meaning strings, 7,291 records with multiple meanings, 121 shared meaning strings, and a 10% sampling fraction. Side panels show real sample rows and lookup examples." width="100%"></a>
 
 ## Dataset Overview
-
-<img src="docs/images/suoxieai-cover-en.png" alt="The public sample contains 65,222 abbreviation records and 81,556 abbreviation–meaning pairs, representing 10% of the full lexicon." width="100%">
 
 | Item | Public sample |
 | --- | --- |
 | Data file | [`data/suoxieai_sample.jsonl`](data/suoxieai_sample.jsonl) |
 | File format | JSON Lines (UTF-8), one object per line |
+| Sample size | 65,222 abbreviation records and 81,556 abbreviation–meaning pairs |
 | Unit of observation | One abbreviation and its list of Chinese meanings |
 | Release scope | A deterministic 10% sample of the full lexicon |
 

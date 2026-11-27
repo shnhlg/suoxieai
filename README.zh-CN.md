@@ -14,16 +14,15 @@
 
 </div>
 
-<img src="docs/images/lexicon-archive.webp" alt="原创插画：活字与索引卡相连，表现缩写和释义的对应关系" width="100%">
+<a href="docs/images/dataset-atlas-zh.webp"><img src="docs/images/dataset-atlas-zh.webp" alt="SuoxieAI 样本总览：65,222 条缩写记录、81,556 条缩写与释义关系、81,426 个不同释义字符串、7,291 条多释义记录、121 个被多个缩写共享的释义字符串，抽样比例为 10%。两侧为真实样例和释义对应关系。" width="100%"></a>
 
 ## 数据概览
-
-<img src="docs/images/suoxieai-cover.png" alt="公开样本包含 65,222 条缩写记录、81,556 条缩写与释义关系，抽样比例为 10%" width="100%">
 
 | 数据项 | 公开样本 |
 | --- | --- |
 | 数据文件 | [`data/suoxieai_sample.jsonl`](data/suoxieai_sample.jsonl) |
 | 文件格式 | JSON Lines（UTF-8），每行一个对象 |
+| 样本规模 | 65,222 条缩写记录、81,556 条缩写与释义关系 |
 | 记录单位 | 一个缩写及其中文释义列表 |
 | 发布范围 | 从完整词库中确定性抽取的 10% 样本 |
 
