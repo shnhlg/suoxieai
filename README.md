@@ -7,11 +7,14 @@
 Chinese meanings for internet abbreviations, pinyin initials, and community slang. Each record maps one abbreviation or lookup term to its list of meanings.
 
 [Browse JSONL](data/suoxieai_sample.jsonl) ·
-[Download the sample](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl)
+[Download the sample](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl) ·
+[Sample statistics (JSON)](docs/sample-profile.json)
 
-[Dataset Overview](#dataset-overview) · [Dataset Composition](#dataset-composition) · [Field Definitions](#field-definitions) · [Data Examples](#data-examples) · [Loading and Verification](#loading-and-verification)
+[Dataset Overview](#dataset-overview) · [Dataset Composition](#dataset-composition) · [Field Definitions](#field-definitions) · [Data Examples](#data-examples) · [Loading and Verification](#loading-and-verification) · [Usage and Scope](#usage-and-scope)
 
 </div>
+
+<img src="docs/images/lexicon-archive.webp" alt="Original illustration of letterpress tiles and connected index cards, representing abbreviations and their meanings" width="100%">
 
 ## Dataset Overview
 
@@ -26,7 +29,9 @@ Chinese meanings for internet abbreviations, pinyin initials, and community slan
 
 ## Dataset Composition
 
-Records are grouped by the length of their `meanings` array. Percentages use all **65,222 abbreviation records** in the public sample as the denominator.
+<img src="docs/images/meaning-distribution-en.png" alt="Two panels show meanings per record. For all records: 88.82% have one meaning, 7.70% have two, 2.43% have three to five, and 1.05% have six or more. Among records with multiple meanings: 68.85% have two, 21.73% have three to five, and 9.42% have six or more." width="100%">
+
+Records are grouped by the length of their `meanings` array. The table uses all **65,222 records** as its denominator. The right panel of the figure uses only the **7,291 records** that have multiple meanings.
 
 | Meanings per record | Abbreviation records | Share of sample |
 | :--- | ---: | ---: |
@@ -38,6 +43,16 @@ Records are grouped by the length of their `meanings` array. Percentages use all
 
 **7,291 records (11.18%)** contain multiple meanings. The **81,556 abbreviation–meaning pairs** are counted by summing the lengths of the `meanings` arrays. A meaning listed under two different abbreviations contributes one pair to each. The number of listed meanings does not measure how often an abbreviation or meaning is used.
 
+### Additional sample metrics
+
+| Metric | Value | Counting rule |
+| --- | ---: | --- |
+| Distinct meaning strings | 81,426 | Exact string equality across the entire sample |
+| Meaning strings shared by multiple abbreviations | 121 | The same string occurs under at least two different `abbr` values |
+| Meanings per record | 1.25 mean · 1 median · 2 at the 95th percentile · 101 maximum | Statistics over array lengths, with the nearest-rank percentile |
+
+The [machine-readable profile](docs/sample-profile.json) contains aggregate counts, distribution bins, and the file checksum.
+
 ## Field Definitions
 
 | Field | Type | Constraints | Description |
@@ -47,32 +62,44 @@ Records are grouped by the length of their `meanings` array. Percentages use all
 
 The public sample contains these two fields. A meaning may appear under several abbreviations. Array order does not indicate frequency or confidence.
 
+<p align="center"><img src="docs/images/meaning-branches.webp" alt="Conceptual artwork showing multiple paper strips branching from a single blank letterpress tile" width="65%"><br><em>Concept illustration of one abbreviation branching into several meanings.</em></p>
+
 ## Data Examples
 
-These records come directly from the public JSONL file. They show an entry with one meaning and an entry with multiple meanings.
+These three records come directly from the public JSONL file. They show how one term can have several meanings and how the same meaning string can appear under different abbreviations.
 
 ```jsonl
 {"abbr":"cute","meanings":["可爱"]}
 {"abbr":"json","meanings":["JS 对象简谱（JavaScript Object Notation）","轻量级的数据交换格式"]}
+{"abbr":"kawai","meanings":["可爱"]}
 ```
+
+<img src="docs/images/lookup-relationships-en.png" alt="Actual sample records: json maps to two Chinese meanings, while cute and kawai both map to 可爱." width="100%">
 
 ## Loading and Verification
 
-[Download the sample](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl) and place it in your current directory. This example uses the Python standard library to read the file line by line and reproduce the record and pair counts.
+[Download the sample](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl) and place it in your current directory. This example uses the Python standard library to read the file line by line and reproduce the record count, pair count, and exact-string overlap.
 
 ```python
 import json
+from collections import defaultdict
 from pathlib import Path
 
 path = Path("suoxieai_sample.jsonl")
-records = relations = 0
+records = pairs = 0
+terms_by_meaning = defaultdict(set)
+
 with path.open(encoding="utf-8") as rows:
     for line in rows:
         row = json.loads(line)
         records += 1
-        relations += len(row["meanings"])
+        pairs += len(row["meanings"])
+        for meaning in row["meanings"]:
+            terms_by_meaning[meaning].add(row["abbr"])
 
-print(records, relations)  # 65222 81556
+shared_meanings = sum(len(terms) > 1 for terms in terms_by_meaning.values())
+print(records, pairs, len(terms_by_meaning), shared_meanings)
+# 65222 81556 81426 121
 ```
 
 Use `data/suoxieai_sample.jsonl` when running from the repository root. The original download is **3,543,579 bytes**.
@@ -87,6 +114,16 @@ df9542e7dd13f7f2fc9049e8328711c85a78c20b5424786e91c6474ead7e8f65
 </details>
 
 To report a data issue, include the relevant `abbr`, meaning, and usage context in [GitHub Issues](https://github.com/shnhlg/suoxieai/issues).
+
+## Usage and Scope
+
+| Analysis | Starting point |
+| --- | --- |
+| Examine entries with multiple meanings | Group records by `len(meanings)` and inspect the underlying Chinese text. |
+| Explore reverse lookup | Group by the exact meaning string and keep the set of matching abbreviations. |
+| Inspect retrieval examples | Use an `abbr` and its list of meanings as a lookup example. Use context to check individual interpretations. |
+
+The published sample contains two fields. It describes the structure of this release and includes no usage frequencies, context examples, or confidence labels. Exact string matching does not combine paraphrases, spelling variants, or semantically related meanings.
 
 ## Product Links
 

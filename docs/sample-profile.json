@@ -1,0 +1,45 @@
+{
+  "sample": {
+    "path": "data/suoxieai_sample.jsonl",
+    "format": "JSONL",
+    "encoding": "UTF-8",
+    "bytes": 3543579,
+    "sha256": "df9542e7dd13f7f2fc9049e8328711c85a78c20b5424786e91c6474ead7e8f65"
+  },
+  "counts": {
+    "records": 65222,
+    "unique_abbr_strings": 65222,
+    "abbreviation_meaning_pairs": 81556,
+    "distinct_meaning_strings": 81426,
+    "meaning_strings_shared_by_multiple_abbreviations": 121,
+    "records_with_multiple_meanings": 7291
+  },
+  "meanings_per_record": {
+    "average": 1.250437,
+    "median": 1,
+    "p95_nearest_rank": 2,
+    "maximum": 101,
+    "distribution": [
+      {
+        "min": 1,
+        "max": 1,
+        "records": 57931
+      },
+      {
+        "min": 2,
+        "max": 2,
+        "records": 5020
+      },
+      {
+        "min": 3,
+        "max": 5,
+        "records": 1584
+      },
+      {
+        "min": 6,
+        "max": null,
+        "records": 687
+      }
+    ]
+  }
+}
