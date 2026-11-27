@@ -1,62 +1,64 @@
 <div align="center">
 
-# SuoxieAI 缩写数据集
+**English** · [简体中文](README.zh-CN.md)
 
-网络缩写、拼音首字母与社区用语的中文释义。每条记录对应一个缩写和它的释义列表。
+# SuoxieAI Abbreviation Dataset
 
-[浏览 JSONL](data/suoxieai_sample.jsonl) ·
-[下载原始样本](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl)
+Chinese meanings for internet abbreviations, pinyin initials, and community slang. Each record maps one abbreviation or lookup term to its list of meanings.
 
-[数据概览](#数据概览) · [数据构成](#数据构成) · [字段定义](#字段定义) · [数据样例](#数据样例) · [读取与校验](#读取与校验)
+[Browse JSONL](data/suoxieai_sample.jsonl) ·
+[Download the sample](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl)
+
+[Dataset Overview](#dataset-overview) · [Dataset Composition](#dataset-composition) · [Field Definitions](#field-definitions) · [Data Examples](#data-examples) · [Loading and Verification](#loading-and-verification)
 
 </div>
 
-## 数据概览
+## Dataset Overview
 
-<img src="docs/images/suoxieai-cover.png" alt="公开样本包含 65,222 条缩写记录、81,556 条缩写与释义关系，抽样比例为 10%" width="100%">
+<img src="docs/images/suoxieai-cover-en.png" alt="The public sample contains 65,222 abbreviation records and 81,556 abbreviation–meaning pairs, representing 10% of the full lexicon." width="100%">
 
-| 数据项 | 公开样本 |
+| Item | Public sample |
 | --- | --- |
-| 数据文件 | [`data/suoxieai_sample.jsonl`](data/suoxieai_sample.jsonl) |
-| 文件格式 | JSON Lines（UTF-8），每行一个对象 |
-| 记录单位 | 一个缩写及其中文释义列表 |
-| 发布范围 | 从完整词库中确定性抽取的 10% 样本 |
+| Data file | [`data/suoxieai_sample.jsonl`](data/suoxieai_sample.jsonl) |
+| File format | JSON Lines (UTF-8), one object per line |
+| Unit of observation | One abbreviation and its list of Chinese meanings |
+| Release scope | A deterministic 10% sample of the full lexicon |
 
-## 数据构成
+## Dataset Composition
 
-按每条记录的 `meanings` 数组长度分组。占比的分母为公开样本中的 **65,222 条缩写记录**。
+Records are grouped by the length of their `meanings` array. Percentages use all **65,222 abbreviation records** in the public sample as the denominator.
 
-| 每条记录的释义数 | 缩写记录数 | 样本占比 |
+| Meanings per record | Abbreviation records | Share of sample |
 | :--- | ---: | ---: |
-| 1 条 | 57,931 | 88.82% |
-| 2 条 | 5,020 | 7.70% |
-| 3–5 条 | 1,584 | 2.43% |
-| 6 条及以上 | 687 | 1.05% |
-| **合计** | **65,222** | **100.00%** |
+| 1 | 57,931 | 88.82% |
+| 2 | 5,020 | 7.70% |
+| 3–5 | 1,584 | 2.43% |
+| 6 or more | 687 | 1.05% |
+| **Total** | **65,222** | **100.00%** |
 
-共有 **7,291 条（11.18%）**记录包含多个释义。**81,556 条缩写与释义关系**来自逐条累加 `meanings` 的长度，同一释义出现在不同缩写下时分别计数。这张表反映公开样本的结构，释义数量本身无法说明实际使用频率。
+**7,291 records (11.18%)** contain multiple meanings. The **81,556 abbreviation–meaning pairs** are counted by summing the lengths of the `meanings` arrays. A meaning listed under two different abbreviations contributes one pair to each. The number of listed meanings does not measure how often an abbreviation or meaning is used.
 
-## 字段定义
+## Field Definitions
 
-| 字段 | 数据类型 | 约束 | 说明 |
+| Field | Type | Constraints | Description |
 | --- | --- | --- | --- |
-| `abbr` | `string` | 非空，在样本中唯一 | 缩写或查询词 |
-| `meanings` | `string[]` | 至少一项，同一数组内无完全相同的释义 | 该缩写对应的中文释义 |
+| `abbr` | `string` | Nonempty and unique within the sample | Abbreviation or lookup term |
+| `meanings` | `string[]` | At least one item, with no exact duplicates within the array | Chinese meanings associated with the abbreviation |
 
-公开样本包含以上两个字段。相同释义可以对应不同的缩写，数组顺序也不提供释义频次或置信度。
+The public sample contains these two fields. A meaning may appear under several abbreviations. Array order does not indicate frequency or confidence.
 
-## 数据样例
+## Data Examples
 
-以下记录直接取自公开 JSONL，分别展示单释义和多释义。
+These records come directly from the public JSONL file. They show an entry with one meaning and an entry with multiple meanings.
 
 ```jsonl
 {"abbr":"cute","meanings":["可爱"]}
 {"abbr":"json","meanings":["JS 对象简谱（JavaScript Object Notation）","轻量级的数据交换格式"]}
 ```
 
-## 读取与校验
+## Loading and Verification
 
-[下载原始样本](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl)后，将文件放在当前目录。下面的 Python 示例逐行读取并复算记录数与关系数，只使用标准库。
+[Download the sample](https://raw.githubusercontent.com/shnhlg/suoxieai/main/data/suoxieai_sample.jsonl) and place it in your current directory. This example uses the Python standard library to read the file line by line and reproduce the record and pair counts.
 
 ```python
 import json
@@ -73,10 +75,10 @@ with path.open(encoding="utf-8") as rows:
 print(records, relations)  # 65222 81556
 ```
 
-从仓库根目录运行时，使用 `data/suoxieai_sample.jsonl`。原始下载文件大小为 **3,543,579 字节**。
+Use `data/suoxieai_sample.jsonl` when running from the repository root. The original download is **3,543,579 bytes**.
 
 <details>
-<summary>查看原始文件的 SHA-256</summary>
+<summary>Show the SHA-256 checksum</summary>
 
 ```text
 df9542e7dd13f7f2fc9049e8328711c85a78c20b5424786e91c6474ead7e8f65
@@ -84,21 +86,21 @@ df9542e7dd13f7f2fc9049e8328711c85a78c20b5424786e91c6474ead7e8f65
 
 </details>
 
-词条或释义有问题时，可以通过 [GitHub Issues](https://github.com/shnhlg/suoxieai/issues) 提交对应的 `abbr`、释义和使用语境。
+To report a data issue, include the relevant `abbr`, meaning, and usage context in [GitHub Issues](https://github.com/shnhlg/suoxieai/issues).
 
-## 产品入口
+## Product Links
 
-[在线查询库](https://suoxieai.paulkoishi.com/)支持按缩写或中文释义搜索。[Edge 划词扩展](https://microsoftedge.microsoft.com/addons/detail/suoxieai-%C2%B7-%E5%88%92%E8%AF%8D%E8%A7%A3%E9%87%8A/mogbfhiggpkhpekfoeoefkfkikdhmafj)可以在当前网页选中文字并查看释义。
+Search by abbreviation or Chinese meaning in the [online dictionary](https://suoxieai.paulkoishi.com/). The [Edge extension](https://microsoftedge.microsoft.com/addons/detail/suoxieai-%C2%B7-%E5%88%92%E8%AF%8D%E8%A7%A3%E9%87%8A/mogbfhiggpkhpekfoeoefkfkikdhmafj) looks up text you select on a webpage.
 
 <details>
-<summary>查看网页查询和 Edge 划词截图</summary>
+<summary>Show the dictionary and Edge extension screenshots</summary>
 
-<strong>网页查询</strong>
+<strong>Online dictionary</strong>
 
-<img src="docs/images/web-lookup.webp" alt="SuoxieAI 在线查询页面，搜索 xswl 后显示笑死我了等多项释义" width="100%">
+<img src="docs/images/web-lookup.webp" alt="SuoxieAI online dictionary showing the Chinese meanings for xswl" width="100%">
 
-<strong>Edge 划词</strong>
+<strong>Edge extension</strong>
 
-<img src="docs/images/edge-lookup.webp" alt="SuoxieAI Edge 扩展演示，选中 yyds 后在当前网页显示释义" width="100%">
+<img src="docs/images/edge-lookup.webp" alt="SuoxieAI Edge extension showing meanings for the selected term yyds" width="100%">
 
 </details>
